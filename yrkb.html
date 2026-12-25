@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>يركب؟ — هل القطعة دي تركب على جهازي؟</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --surface:#f4f7fb; --card:#ffffff; --ink:#10233f; --muted:#5b6b80;
+  --line:#dbe4ef; --brand:#0b3d91; --brand2:#0e7c86; --accent:#f59e0b;
+  --good:#15803d; --warn:#b45309; --soft:#e8f1fd; --shadow:0 10px 30px rgba(11,61,145,.10);
+  --header:#0b2a5b; --header-ink:#fff;
+}
+html[data-theme="dark"]{
+  --bg:#000000; --surface:#0d0d0d; --card:#111111; --ink:#f5f7fa; --muted:#a9b4c2;
+  --line:#2a2a2a; --brand:#5ea2ff; --brand2:#2dd4bf; --accent:#fbbf24;
+  --good:#4ade80; --warn:#fbbf24; --soft:#14213a; --shadow:0 10px 30px rgba(0,0,0,.6);
+  --header:#000000; --header-ink:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Cairo",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:60;background:var(--header);color:var(--header-ink);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 0}
+.iconbtn{width:40px;height:40px;flex:0 0 40px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:19px;line-height:1;display:grid;place-items:center}
+.logo{flex:1;text-align:center}
+.logo b{font-size:26px;font-weight:900;letter-spacing:0}
+.logo b span{color:var(--accent)}
+.logo small{display:block;font-size:12px;opacity:.85;margin-top:-6px}
+.themebtn{height:40px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:13px;font-weight:700;white-space:nowrap}
+.ticker{background:var(--accent);color:#1a1200;overflow:hidden;white-space:nowrap;font-weight:700;font-size:13.5px}
+.ticker .track{display:inline-block;padding:6px 0;animation:tick 38s linear infinite}
+.ticker span{margin:0 22px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@media (prefers-reduced-motion:reduce){.ticker .track{animation:none}html{scroll-behavior:auto}}
+.drawer{position:fixed;top:0;bottom:0;width:300px;max-width:84vw;background:var(--card);color:var(--ink);z-index:90;padding:20px 22px;transition:transform .28s ease,visibility .28s;overflow-y:auto;overflow-x:hidden;box-shadow:var(--shadow);visibility:hidden;text-align:right}
+.drawer.right{right:0;transform:translateX(105%)}
+.drawer.left{left:0;transform:translateX(-105%)}
+.drawer.open{transform:translateX(0);visibility:visible}
+.drawer h3{margin:4px 0 12px;font-size:20px}
+.drawer a{display:flex;justify-content:space-between;align-items:center;padding:12px 10px;border-bottom:1px solid var(--line);min-height:44px;font-weight:600}
+.drawer .close{float:left;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.open{opacity:1;pointer-events:auto}
+.hero{padding:30px 0 8px;text-align:center}
+.badge{display:inline-block;background:var(--soft);color:var(--brand);border:1px solid var(--line);border-radius:999px;padding:3px 14px;font-size:13px;font-weight:800}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.3;margin:12px 0 6px;font-weight:900}
+h1 .q{color:var(--brand2)}
+.slogan{font-size:clamp(17px,3vw,22px);font-weight:800;color:var(--brand);margin:0}
+.lead{color:var(--muted);max-width:760px;margin:10px auto 0;font-size:16.5px}
+.searchbox{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:18px;margin:22px auto 0;max-width:920px;text-align:right}
+.bigsearch{display:flex;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:5px}
+.bigsearch input{flex:1;border:0;background:transparent;padding:8px 14px;font-size:16px;min-width:0;outline:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:999px;padding:9px 20px;min-height:40px;font-weight:800;font-size:14.5px;background:var(--brand);color:#fff}
+html[data-theme="dark"] .btn{color:#04122b}
+.btn.alt{background:var(--brand2)}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn.wa{background:#1faa55;color:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.tab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;min-height:38px;font-weight:700;font-size:14px}
+.tab.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+html[data-theme="dark"] .tab.active{color:#04122b}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+label{font-size:13.5px;font-weight:800;display:block;margin-bottom:5px}
+select,input[type=text],textarea{width:100%;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;min-height:44px;font-size:15px}
+textarea{min-height:84px;resize:vertical}
+.note{font-size:13px;color:var(--muted)}
+section{padding:38px 0 6px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+h2{font-size:clamp(23px,4vw,32px);margin:0;font-weight:900;line-height:1.4}
+.sec-head p{margin:2px 0 0;color:var(--muted);max-width:640px}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 8px 12px;text-align:center;min-height:128px;transition:border-color .2s,transform .2s}
+.cat:hover{border-color:var(--brand2);transform:translateY(-2px)}
+.cat .art{height:58px;display:grid;place-items:center}
+.cat svg{width:52px;height:52px}
+.cat b{display:block;font-size:14.5px;line-height:1.45}
+.cat small{color:var(--muted);font-size:12px}
+.result{display:none;background:var(--card);border:2px solid var(--brand2);border-radius:20px;padding:20px;margin-top:18px;box-shadow:var(--shadow)}
+.result.show{display:block}
+.verdict{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.verdict .mark{width:56px;height:56px;flex:0 0 56px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:var(--soft)}
+.verdict h3{margin:0;font-size:21px}
+.meter{height:12px;background:var(--surface);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--brand2),var(--good));border-radius:999px;transition:width .6s ease}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.kv div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+.kv small{color:var(--muted);font-weight:700}
+.kv b{display:block;font-size:15.5px}
+.demo-tag{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:2px 12px;font-size:12.5px;font-weight:800}
+html[data-theme="dark"] .demo-tag{background:#3a2a05;color:#fcd34d}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.card .num{width:38px;height:38px;border-radius:12px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:900;margin-bottom:10px}
+.chip{display:inline-block;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;margin:3px 2px}
+.mapflow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.node{flex:1 1 140px;max-width:190px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.node b{display:block}
+.node small{color:var(--muted)}
+.arrow{align-self:center;font-size:22px;color:var(--brand2);padding:0 6px;font-weight:900}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.month{border-top:5px solid var(--brand2)}
+.month .when{color:var(--brand2);font-weight:900}
+ul.clean{margin:8px 0 0;padding-inline-start:20px;color:var(--muted);font-size:14.5px}
+.phase{border:1.5px dashed var(--accent);border-radius:18px;padding:18px;background:var(--card)}
+.form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.form .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 10px;color:var(--muted);font-size:14px;text-align:center}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--card);border-top:1px solid var(--line);display:none;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.bottomnav .row{display:grid;grid-template-columns:repeat(5,1fr)}
+.bottomnav a{text-align:center;padding:8px 2px 6px;font-size:12px;font-weight:700;color:var(--muted);min-height:54px}
+.bottomnav a .ic{display:block;font-size:20px;line-height:1.2}
+.bottomnav a.active{color:var(--brand)}
+.toast{position:fixed;bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));right:50%;transform:translateX(50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:100;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(50%) translateY(0)}
+@media(max-width:900px){.cats{grid-template-columns:repeat(3,1fr)}.grid4{grid-template-columns:1fr 1fr}.cards,.timeline,.kv{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+  .bottomnav{display:block}
+  .cats{grid-template-columns:repeat(3,1fr);gap:9px}
+  .cat{min-height:112px;padding:12px 4px 10px}.cat b{font-size:13px}
+  .cards,.timeline,.kv,.form .grid2{grid-template-columns:1fr}
+  .grid4{grid-template-columns:1fr 1fr}
+  .logo small{display:none}.logo b{font-size:23px}
+  .themebtn{padding:0 9px;font-size:12px}
+  .arrow{transform:rotate(-90deg);width:100%;text-align:center;padding:2px}
+  .node{max-width:none;flex-basis:100%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <button class="iconbtn" id="openRight" aria-label="فتح القائمة الرئيسية">☰</button>
+    <div class="logo"><b>يركب<span>؟</span></b><small>هل القطعة دي تركب على جهازي؟</small></div>
+    <button class="themebtn" id="themeBtn" aria-label="تبديل الوضع الليلي والنهاري">🌙 ليلي</button>
+    <button class="iconbtn" id="openLeft" aria-label="فتح قائمة الأدوات">☰</button>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="track" id="tickerTrack"></div></div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<nav class="drawer right" id="drawerRight" aria-label="القائمة الرئيسية">
+  <button class="close" data-close aria-label="إغلاق القائمة">✕</button>
+  <h3>القائمة الرئيسية</h3>
+  <a href="#search">🔍 ابحث عن قطعة <span>‹</span></a>
+  <a href="#cats">🧩 التصنيفات <span>‹</span></a>
+  <a href="#wanted">🔥 الأكثر طلبًا <span>‹</span></a>
+  <a href="#map">🗺️ خريطة التوافق <span>‹</span></a>
+  <a href="#start">🎯 تخصص البداية <span>‹</span></a>
+  <a href="#plan">📅 خطة أول 3 شهور <span>‹</span></a>
+</nav>
+<nav class="drawer left" id="drawerLeft" aria-label="قائمة الأدوات">
+  <button class="close" data-close aria-label="إغلاق القائمة">✕</button>
+  <h3>أدوات وخدمات</h3>
+  <a href="#request">📩 اطلب قطعة مش موجودة <span>‹</span></a>
+  <a href="#suppliers">🏪 للمحلات والموردين <span>‹</span></a>
+  <a href="#rules">⚖️ الضوابط والثقة <span>‹</span></a>
+  <a href="https://wa.me/201284868100" target="_blank" rel="noopener">💬 واتساب 01284868100 <span>‹</span></a>
+  <p class="note" style="margin-top:16px">«يركب؟» محرك توافق ومعلومات فقط: لا نبيع قطعًا، ولا نحصّل أموالًا، ولا نضمن التركيب.</p>
+</nav>
+
+<main class="wrap">
+
+  <div class="hero" id="search">
+    <span class="badge">محرك توافق — مش متجر بيع</span>
+    <h1>هل القطعة دي <span class="q">تركب</span> على جهازي؟</h1>
+    <p class="slogan">صوّر جهازك… واعرف قطعته.</p>
+    <p class="lead">عرّفنا بالجهاز والموديل، وإحنا ندوّر لك على القطعة المناسبة وبدائلها، مع درجة تأكد ومصدر معلومة واضح — قبل ما تلف على المحلات.</p>
+
+    <div class="searchbox">
+      <div class="bigsearch">
+        <input id="q" type="text" placeholder="ابحث عن قطعة أو ماركة أو موديل…" aria-label="ابحث عن قطعة أو ماركة أو موديل">
+        <button class="btn" id="quickBtn">بحث</button>
+      </div>
+      <div class="tabs" id="deviceTabs" role="tablist" aria-label="نوع الجهاز">
+        <button class="tab active" data-device="تكييف">تكييف</button>
+        <button class="tab" data-device="ثلاجة">ثلاجة</button>
+        <button class="tab" data-device="غسالة">غسالة</button>
+        <button class="tab" data-device="مكنسة">مكنسة</button>
+        <button class="tab" data-device="فرن">فرن</button>
+      </div>
+      <div class="grid4">
+        <div><label for="brand">الماركة</label><input id="brand" type="text" placeholder="مثال: ماركة الجهاز"></div>
+        <div><label for="model">الموديل (من لوحة البيانات)</label><input id="model" type="text" placeholder="مثال: AB-1234"></div>
+        <div><label for="part">القطعة المطلوبة</label>
+          <select id="part">
+            <option>ريموت تكييف</option><option>رف ثلاجة</option><option>فلتر مكنسة</option>
+            <option>درج مسحوق</option><option>مقبض باب</option><option>حساس حرارة</option>
+            <option>جوان باب</option><option>مروحة داخلية</option>
+          </select></div>
+        <div><label for="city">المحافظة (اختياري)</label>
+          <select id="city"><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>أخرى</option></select></div>
+      </div>
+      <div class="actions">
+        <button class="btn alt" id="checkBtn" style="flex:1;min-height:46px;font-size:16px">✓ تحقق من التوافق</button>
+        <a class="btn ghost" href="#request">القطعة مش موجودة؟ اطلبها</a>
+      </div>
+      <p class="note" style="margin:10px 0 0">هتلاقي الموديل على ملصق لوحة البيانات خلف الجهاز أو داخل الباب. التعرف على القطعة من الصورة بالذكاء الاصطناعي مرحلة تانية — لسه مش شغال.</p>
+
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <section id="cats">
+    <div class="sec-head"><div><h2>تصنيفات القطع</h2><p>ابدأ من القطعة اللي اتكسرت أو ضاعت، وهنربطها بالأجهزة اللي تقبلها.</p></div></div>
+    <div class="cats" id="catGrid"></div>
+  </section>
+
+  <section id="wanted">
+    <div class="sec-head"><div><h2>الأكثر طلبًا 🔥</h2><p>أمثلة توضيحية لشكل النتيجة — اضغط أي بطاقة لتجربة البحث. لا أسعار ولا بيع هنا؛ الشراء من البائع مباشرة.</p></div></div>
+    <div class="cards" id="wantedGrid"></div>
+  </section>
+
+  <section id="map">
+    <div class="sec-head"><div><h2>خريطة التوافق: السر الحقيقي</h2><p>مش بنبيع قطع… بنبني قاعدة معلومة تربط كل جهاز بقطعه وبدائلها. كل معلومة موثقة بتزوّد قيمة المنصة وتصعّب تقليدها.</p></div></div>
+    <div class="mapflow">
+      <div class="node"><b>📟 الجهاز</b><small>ماركة + موديل محدد</small></div><div class="arrow">←</div>
+      <div class="node"><b>🧩 القطعة</b><small>اسمها وصورتها ورقمها الموثق</small></div><div class="arrow">←</div>
+      <div class="node"><b>🔁 البدائل</b><small>أرقام بديلة موثقة</small></div><div class="arrow">←</div>
+      <div class="node"><b>📟 أجهزة أخرى</b><small>تقبل نفس القطعة</small></div><div class="arrow">←</div>
+      <div class="node"><b>✅ المصدر</b><small>منين المعلومة وتاريخ تحديثها</small></div>
+    </div>
+    <div class="cards" style="margin-top:16px">
+      <div class="card"><div class="num">1</div><h3>درجة تأكد ظاهرة</h3><p>ما بنقولش «تركب أكيد» إلا بمعلومة موثقة. كل نتيجة عليها نسبة تأكد ومصدر وتاريخ آخر تحديث.</p></div>
+      <div class="card"><div class="num">2</div><h3>البحث الفاشل كنز</h3><p>كل قطعة مش موجودة بتتحول لطلب مسجل، فنتعلم السوق عايز إيه بدل ما نخمّن.</p></div>
+      <div class="card"><div class="num">3</div><h3>قيمة بتتراكم</h3><p>البائع ممكن يتغير والسعر ممكن يتغير، لكن قاعدة توافق دقيقة بتكبر قيمتها مع كل جهاز وقطعة.</p></div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="sec-head"><div><h2>تخصص البداية: واحد بس</h2><p>ما نبدأش بكل الأجهزة. نبدأ بتخصص واحد غير حساس للسلامة، نثبته، وبعدين نتوسع.</p></div></div>
+    <div class="tabs" id="specTabs">
+      <button class="tab active" data-spec="0">⭐ ريموتات التكييف (المقترح)</button>
+      <button class="tab" data-spec="1">أرفف الثلاجات</button>
+      <button class="tab" data-spec="2">فلاتر المكانس</button>
+    </div>
+    <div class="card" id="specCard" style="margin-top:12px"></div>
+  </section>
+
+  <section id="plan">
+    <div class="sec-head"><div><h2>خطة أول 3 شهور</h2><p>هدف أول صغير وواضح: شخص عنده جهاز قديم وقطعة مكسورة يلاقي الإجابة اللي فشل يلاقيها في عشر محلات.</p></div></div>
+    <div class="timeline">
+      <div class="card month"><div class="when">الشهر الأول</div><h3>اختيار التخصص</h3><ul class="clean"><li>ريموتات التكييف فقط</li><li>تحديد الموديلات الأكثر انتشارًا في البيوت المصرية</li><li>قواعد التوثيق: مصدر لكل معلومة</li></ul></div>
+      <div class="card month"><div class="when">الشهر الثاني</div><h3>أول كتالوج</h3><ul class="clean"><li>100 موديل و200 قطعة</li><li>مراجعة بشرية لكل معلومة</li><li>تسجيل مصدر وتاريخ كل تحديث</li></ul></div>
+      <div class="card month"><div class="when">الشهر الثالث</div><h3>اختبار الطلب</h3><ul class="clean"><li>العرض على 10 محلات قطع غيار</li><li>تجربة 50 مستخدمًا حقيقيًا</li><li>قياس: وجدوا القطعة الصح؟ تواصلوا مع البائع؟</li></ul></div>
+    </div>
+    <p class="note" style="margin-top:12px">بعد إثبات الطلب فقط: فتح باب الموردين ليضيف كل محل قطعه ويحدّث أسعاره بنفسه، ثم إضافة التعرف على الصور بمراجعة بشرية.</p>
+  </section>
+
+  <section id="request">
+    <div class="sec-head"><div><h2>اطلب قطعة مش موجودة</h2><p>املأ النموذج وهنجهز لك رسالة واتساب جاهزة للإرسال. طلبك بيساعدنا نبني خريطة التوافق على طلب حقيقي.</p></div></div>
+    <form class="form" id="reqForm">
+      <div class="grid2">
+        <div><label for="rDevice">نوع الجهاز</label><select id="rDevice"><option>تكييف</option><option>ثلاجة</option><option>غسالة</option><option>مكنسة</option><option>فرن</option><option>جهاز آخر</option></select></div>
+        <div><label for="rBrand">الماركة والموديل</label><input id="rBrand" type="text" placeholder="مثال: ماركة + موديل من لوحة البيانات"></div>
+        <div><label for="rPart">القطعة المطلوبة</label><input id="rPart" type="text" placeholder="مثال: ريموت بديل / رف داخلي / فلتر"></div>
+        <div><label for="rCity">المحافظة والمنطقة</label><input id="rCity" type="text" placeholder="مثال: القاهرة — شبرا"></div>
+      </div>
+      <div style="margin-top:12px"><label for="rNotes">وصف إضافي (اختياري)</label><textarea id="rNotes" placeholder="لون القطعة، مقاسها، أي رقم مكتوب عليها…"></textarea></div>
+      <div class="actions">
+        <button type="submit" class="btn wa" style="flex:1;min-height:46px">💬 إرسال الطلب واتساب</button>
+        <button type="button" class="btn ghost" id="copyBtn">نسخ نص الطلب</button>
+      </div>
+      <p class="note" style="margin:10px 0 0">الإرسال بيفتح واتساب على رقم 01284868100 برسالة جاهزة. لا دفع ولا حجز من داخل الموقع.</p>
+    </form>
+  </section>
+
+  <section id="suppliers">
+    <div class="sec-head"><div><h2>للمحلات والموردين</h2><p>لما نثبت إن المنصة بتجيب طلبات حقيقية، هيبقى للمحل مكان يعرض فيه قطعه المتوافقة مع كل موديل.</p></div></div>
+    <div class="phase">
+      <span class="demo-tag">مرحلة تانية — بعد إثبات الطلب</span>
+      <div class="cards" style="margin-top:14px">
+        <div class="card"><h3>اشتراك الموردين</h3><p>ظهور قطع المحل في نتائج التوافق المناسبة لموديلاتها.</p></div>
+        <div class="card"><h3>إعلانات مميزة</h3><p>إبراز القطع والمتاجر داخل نتائج البحث ذات الصلة.</p></div>
+        <div class="card"><h3>API وخدمات بيانات</h3><p>إتاحة قاعدة التوافق لأنظمة المتاجر ومراكز الصيانة.</p></div>
+      </div>
+      <p class="note" style="margin:12px 0 0">حسابات الموردين والدفع الإلكتروني والتعرف على الصور بالذكاء الاصطناعي مراحل لاحقة، ولا ندّعي أنها تعمل الآن. العميل يتواصل مع البائع ويشتري منه مباشرة دائمًا.</p>
+      <div class="actions"><a class="btn" href="https://wa.me/201284868100?text=%D8%A3%D9%86%D8%A7%20%D9%85%D8%AD%D9%84%20%D9%82%D8%B7%D8%B9%20%D8%BA%D9%8A%D8%A7%D8%B1%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B9%D9%86%20%D9%85%D9%86%D8%B5%D8%A9%20%D9%8A%D8%B1%D9%83%D8%A8%D8%9F" target="_blank" rel="noopener">سجّل اهتمام محلك واتساب</a></div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <div class="sec-head"><div><h2>ضوابط الثقة والقانون</h2><p>منصة معلومات واكتشاف تربط العميل بالبائع مباشرة — من غير تخزين أو شحن أو تحصيل أموال.</p></div></div>
+    <div class="cards">
+      <div class="card"><h3>✅ توافق موثق فقط</h3><p>لا ننشر توافقًا غير موثق باعتباره حقيقة مؤكدة، ونبدأ بالقطع غير المرتبطة مباشرة بسلامة الجهاز.</p></div>
+      <div class="card"><h3>🚫 لا تشخيص ولا ضمان تركيب</h3><p>لا نقدم تشخيص عطل ولا ضمانًا فنيًا. القطع الحساسة تحتاج فنيًا متخصصًا.</p></div>
+      <div class="card"><h3>🖼️ صور وكتالوجات بإذن</h3><p>لا نستخدم صورًا أو كتالوجات محمية دون إذن أصحابها، مع حماية بيانات المستخدمين.</p></div>
+      <div class="card"><h3>⚖️ مراجعة قبل الإطلاق التجاري</h3><p>مراجعة قانونية وضريبية وقواعد التجارة الإلكترونية وحماية المستهلك بحسب نموذج التشغيل، قبل أي إطلاق تجاري.</p></div>
+      <div class="card"><h3>💳 لا نمسك فلوس الناس</h3><p>لا شراء بضاعة ولا مخزن ولا وساطة بيع. التواصل والدفع بين العميل والبائع مباشرة.</p></div>
+      <div class="card"><h3>🔎 مصدر وتاريخ لكل معلومة</h3><p>كل توافق له درجة تأكد ومصدر وتاريخ تحديث ظاهر للمستخدم قبل اتخاذ قراره.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>يركب؟</b> — صوّر جهازك… واعرف قطعته.<br>
+    محرك توافق عربي يبدأ من الأجهزة الموجودة فعلًا في البيوت المصرية.<br>
+    واتساب: <a href="https://wa.me/201284868100" target="_blank" rel="noopener" style="color:var(--brand);font-weight:800">01284868100</a></p>
+  </footer>
+</main>
+
+<nav class="bottomnav" aria-label="التنقل السفلي">
+  <div class="row">
+    <a href="#search" class="active"><span class="ic">⌂</span>الرئيسية</a>
+    <a href="#cats"><span class="ic">🧩</span>التصنيفات</a>
+    <a href="#search"><span class="ic">🔍</span>ابحث</a>
+    <a href="#request"><span class="ic">📩</span>اطلب قطعة</a>
+    <a href="#suppliers"><span class="ic">🏪</span>للموردين</a>
+  </div>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2600)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+/* ticker */
+var ticks=["صوّر جهازك… واعرف قطعته","محرك توافق — مش متجر بيع","لا بيع ولا تحصيل أموال ولا وساطة","درجة تأكد ومصدر لكل معلومة","البداية: ريموتات التكييف","أول هدف: 100 موديل و200 قطعة بمراجعة بشرية","اطلب قطعة مش موجودة واتساب 01284868100"];
+var th=ticks.map(function(x){return "<span>✦ "+x+"</span>"}).join("");
+$("#tickerTrack").innerHTML=th+th;
+
+/* drawers */
+var scrim=$("#scrim");
+function openDrawer(id){closeDrawers();$(id).classList.add("open");scrim.classList.add("open")}
+function closeDrawers(){$$(".drawer").forEach(function(d){d.classList.remove("open")});scrim.classList.remove("open")}
+$("#openRight").onclick=function(){openDrawer("#drawerRight")};
+$("#openLeft").onclick=function(){openDrawer("#drawerLeft")};
+scrim.onclick=closeDrawers;
+$$("[data-close]").forEach(function(b){b.onclick=closeDrawers});
+$$(".drawer a").forEach(function(a){a.addEventListener("click",closeDrawers)});
+
+/* theme: flips whole background white/black */
+var themeBtn=$("#themeBtn");
+themeBtn.onclick=function(){
+  var dark=document.documentElement.getAttribute("data-theme")==="dark";
+  if(dark){document.documentElement.removeAttribute("data-theme");themeBtn.textContent="🌙 ليلي";toast("الوضع النهاري: خلفية بيضاء")}
+  else{document.documentElement.setAttribute("data-theme","dark");themeBtn.textContent="☀️ نهاري";toast("الوضع الليلي: خلفية سوداء")}
+};
+
+/* categories with inline SVG art */
+function svg(inner){return '<svg viewBox="0 0 64 64" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+inner+'</svg>'}
+var cats=[
+ {name:"ريموتات تكييف",sub:"تخصص البداية ⭐",device:"تكييف",part:"ريموت تكييف",art:svg('<rect x="22" y="6" width="20" height="52" rx="7"/><rect x="27" y="12" width="10" height="9" rx="2" fill="var(--brand2)" stroke="none"/><circle cx="32" cy="30" r="4"/><circle cx="27" cy="42" r="2"/><circle cx="37" cy="42" r="2"/><circle cx="27" cy="50" r="2"/><circle cx="37" cy="50" r="2"/>')},
+ {name:"أرفف ثلاجات",sub:"رف داخلي وباب",device:"ثلاجة",part:"رف ثلاجة",art:svg('<rect x="14" y="8" width="36" height="48" rx="4"/><path d="M14 24h36M14 40h36"/><path d="M44 14v6" stroke="var(--brand2)"/>')},
+ {name:"فلاتر مكانس",sub:"فلتر وكيس غبار",device:"مكنسة",part:"فلتر مكنسة",art:svg('<circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="9" stroke="var(--brand2)"/><path d="M32 12v11M32 41v11M12 32h11M41 32h11"/>')},
+ {name:"درج مسحوق",sub:"غسالات",device:"غسالة",part:"درج مسحوق",art:svg('<rect x="10" y="18" width="44" height="26" rx="4"/><path d="M25 18v26M40 18v26"/><path d="M26 52h12" stroke="var(--brand2)"/>')},
+ {name:"مقابض أبواب",sub:"ثلاجة وفرن",device:"ثلاجة",part:"مقبض باب",art:svg('<path d="M24 10v44" /><path d="M24 16h14a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H24" stroke="var(--brand2)"/>')},
+ {name:"حساسات حرارة",sub:"تحتاج فنيًا ⚠️",device:"تكييف",part:"حساس حرارة",art:svg('<path d="M32 8v30"/><circle cx="32" cy="48" r="9"/><circle cx="32" cy="48" r="3.5" fill="var(--accent)" stroke="none"/><path d="M44 14c4 4 4 10 0 14" stroke="var(--brand2)"/>')}
+];
+$("#catGrid").innerHTML=cats.map(function(c,i){
+ return '<button class="cat" data-cat="'+i+'" aria-label="بحث عن '+c.name+'"><span class="art">'+c.art+'</span><b>'+c.name+'</b><small>'+c.sub+'</small></button>'
+}).join("");
+
+/* device tabs */
+var device="تكييف";
+function setDevice(d){device=d;$$("#deviceTabs .tab").forEach(function(t){t.classList.toggle("active",t.dataset.device===d)})}
+$$("#deviceTabs .tab").forEach(function(t){t.onclick=function(){setDevice(t.dataset.device)}});
+$$("[data-cat]").forEach(function(b){b.onclick=function(){
+  var c=cats[+b.dataset.cat];setDevice(c.device);$("#part").value=c.part;
+  document.getElementById("search").scrollIntoView({behavior:"smooth"});
+  toast("اخترنا لك: "+c.name+" — اكتب الماركة والموديل واضغط تحقق");
+}});
+
+/* illustrative compatibility engine (demo data, clearly labelled) */
+var demo={
+ "ريموت تكييف":{conf:88,level:"تأكد عالٍ",alt:["ريموت شامل قابل للبرمجة (بديل توضيحي)","ريموت نفس السلسلة بإصدار أحدث (بديل توضيحي)"],note:"تأكد من تردد الإشارة وشكل الأزرار قبل الشراء."},
+ "رف ثلاجة":{conf:76,level:"تأكد متوسط",alt:["رف زجاجي بنفس المقاس (بديل توضيحي)","رف سلكي قابل للتعديل (بديل توضيحي)"],note:"المقاس بالسنتيمتر هو الحاسم: قِس العرض والعمق قبل الطلب."},
+ "فلتر مكنسة":{conf:82,level:"تأكد عالٍ",alt:["فلتر قابل للغسيل بنفس القطر (بديل توضيحي)"],note:"قارن قطر الفلتر وارتفاعه بالقديم قبل الشراء."},
+ "درج مسحوق":{conf:64,level:"يحتاج تأكيدًا",alt:["درج نفس السلسلة (بديل توضيحي)"],note:"شكل الدرج بيختلف بين الإصدارات؛ صورة الدرج القديم بتساعد جدًا."},
+ "مقبض باب":{conf:71,level:"تأكد متوسط",alt:["مقبض بنفس مسافة المسامير (بديل توضيحي)"],note:"قِس المسافة بين مسماري التثبيت قبل الطلب."},
+ "حساس حرارة":{conf:45,level:"يحتاج فنيًا",alt:["لا بدائل مقترحة بدون فحص فني"],note:"قطعة حساسة: لا تركّبها بنفسك، واستشر فني صيانة."},
+ "جوان باب":{conf:69,level:"تأكد متوسط",alt:["جوان بمقاس قابل للقص (بديل توضيحي)"],note:"قِس محيط الباب وشكل مجرى الجوان."},
+ "مروحة داخلية":{conf:52,level:"يحتاج تأكيدًا",alt:["لا بدائل مؤكدة في المثال التوضيحي"],note:"اتجاه الدوران وعدد الريش بيفرقوا؛ يحتاج مطابقة دقيقة."}
+};
+function runCheck(){
+  var brand=$("#brand").value.trim(),model=$("#model").value.trim(),part=$("#part").value,city=$("#city").value;
+  var r=$("#result");
+  if(!model){toast("اكتب الموديل من لوحة بيانات الجهاز أولًا");$("#model").focus();return}
+  var d=demo[part]||demo["ريموت تكييف"];
+  var today=new Date().toLocaleDateString("ar-EG",{year:"numeric",month:"long",day:"numeric"});
+  r.innerHTML=
+   '<span class="demo-tag">مثال توضيحي لشكل النتيجة — ليست معلومة توافق حقيقية بعد</span>'+
+   '<div class="verdict" style="margin-top:12px"><div class="mark">'+(d.conf>=70?"✅":d.conf>=55?"🟡":"⚠️")+'</div><div style="flex:1;min-width:220px">'+
+   '<h3>'+esc(part)+' لجهاز '+esc(device)+(brand?" "+esc(brand):"")+' — موديل '+esc(model)+'</h3>'+
+   '<div class="meter"><i style="width:'+d.conf+'%"></i></div>'+
+   '<b>درجة التأكد التوضيحية: '+d.conf+'% — '+d.level+'</b>'+
+   '<p class="note" style="margin:4px 0 0">'+d.note+'</p></div></div>'+
+   '<div class="kv">'+
+   '<div><small>رقم القطعة</small><b>يظهر هنا بعد التوثيق</b><span class="note">لا نعرض أرقامًا غير موثقة كحقائق</span></div>'+
+   '<div><small>مصدر المعلومة</small><b>مراجعة بشرية (مخطط لها)</b><span class="note">كتالوج/محل شريك بعد الإذن</span></div>'+
+   '<div><small>آخر تحديث</small><b>'+today+'</b><span class="note">المحافظة المختارة: '+city+'</span></div></div>'+
+   '<p style="margin:14px 0 4px"><b>بدائل محتملة:</b></p>'+
+   d.alt.map(function(a){return '<span class="chip">'+a+'</span>'}).join("")+
+   '<p class="note" style="margin-top:12px">في النسخة الحقيقية: كل نتيجة برقم قطعة موثق وموديلات متوافقة ومحلات تعرضها، وتتواصل مع البائع مباشرة. لا ضمان تركيب من المنصة.</p>'+
+   '<div class="actions"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/201284868100?text='+encodeURIComponent("أهلًا، بدوّر على قطعة: "+part+" لجهاز "+device+" "+brand+" موديل "+model+" — هل تركب؟")+'">اسأل واتساب عن القطعة دي</a>'+
+   '<a class="btn ghost" href="#request">سجّلها كطلب قطعة</a></div>';
+  r.classList.add("show");
+  r.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+$("#checkBtn").onclick=runCheck;
+$("#quickBtn").onclick=function(){
+  var q=$("#q").value.trim();
+  if(!q){toast("اكتب قطعة أو ماركة أو موديل في البحث");$("#q").focus();return}
+  var found=null;
+  cats.forEach(function(c){if(q.indexOf(c.part.split(" ")[0])>-1||c.name.indexOf(q)>-1)found=c});
+  if(found){setDevice(found.device);$("#part").value=found.part;toast("لقينا تصنيف قريب: "+found.name)}
+  else{$("#model").value=q;toast("اعتبرنا «"+q+"» موديل الجهاز — راجع القطعة واضغط تحقق")}
+  $("#model").focus();
+};
+$("#q").addEventListener("keydown",function(e){if(e.key==="Enter")$("#quickBtn").click()});
+
+/* most wanted (illustrative) */
+var wanted=[
+ {t:"ريموت تكييف بديل",d:"تكييف",p:"ريموت تكييف",s:"الأكثر طلبًا في تخصص البداية"},
+ {t:"رف ثلاجة داخلي",d:"ثلاجة",p:"رف ثلاجة",s:"المقاس هو مفتاح التوافق"},
+ {t:"فلتر مكنسة",d:"مكنسة",p:"فلتر مكنسة",s:"قارن القطر والارتفاع"}
+];
+$("#wantedGrid").innerHTML=wanted.map(function(w,i){
+ return '<div class="card"><span class="demo-tag">مثال توضيحي</span><h3 style="margin-top:8px">'+w.t+'</h3><p>'+w.s+'</p><div class="actions"><button class="btn ghost" data-want="'+i+'">جرّب البحث عنها</button></div></div>'
+}).join("");
+$$("[data-want]").forEach(function(b){b.onclick=function(){
+  var w=wanted[+b.dataset.want];setDevice(w.d);$("#part").value=w.p;
+  document.getElementById("search").scrollIntoView({behavior:"smooth"});
+  toast("اكتب الموديل واضغط «تحقق من التوافق»");
+}});
+
+/* specialty tabs */
+var specs=[
+ {t:"ريموتات التكييف — تخصص البداية المقترح ⭐",body:"طلب متكرر، قطعة غير حساسة للسلامة، والتوافق قابل للتوثيق بالموديل وتردد الإشارة. بداية مثالية لبناء أول خريطة توافق: 100 موديل تكييف و200 ريموت وبديل بمراجعة بشرية.",tags:["طلب متكرر","غير حساسة للسلامة","توافق قابل للتوثيق"]},
+ {t:"أرفف الثلاجات — بديل قوي",body:"مشكلة واضحة ومقاس حاسم بالسنتيمتر، لكن تنوع المقاسات والموديلات أكبر، والشحن أخطر على الزجاج. مناسبة كتخصص تانٍ بعد إثبات النموذج.",tags:["مقاس حاسم","تنوع كبير","مرحلة تانية"]},
+ {t:"فلاتر المكانس — بديل قوي",body:"استهلاك متكرر وتوافق بالقطر والارتفاع، لكن قيمة القطعة صغيرة وعدد الموديلات متشعب. تصلح إضافة سريعة بعد نجاح التخصص الأول.",tags:["استهلاك متكرر","قيمة صغيرة","إضافة لاحقة"]}
+];
+function showSpec(i){
+  var s=specs[i];
+  $("#specCard").innerHTML="<h3>"+s.t+"</h3><p>"+s.body+"</p><p style='margin-top:10px'>"+s.tags.map(function(x){return '<span class="chip">'+x+'</span>'}).join("")+"</p>";
+  $$("#specTabs .tab").forEach(function(t,j){t.classList.toggle("active",j===i)});
+}
+$$("#specTabs .tab").forEach(function(t){t.onclick=function(){showSpec(+t.dataset.spec)}});
+showSpec(0);
+
+/* request form -> WhatsApp */
+function reqText(){
+  return "طلب قطعة من منصة يركب؟\n"+
+   "الجهاز: "+$("#rDevice").value+"\n"+
+   "الماركة والموديل: "+($("#rBrand").value.trim()||"غير مكتوب")+"\n"+
+   "القطعة المطلوبة: "+($("#rPart").value.trim()||"غير مكتوبة")+"\n"+
+   "المحافظة والمنطقة: "+($("#rCity").value.trim()||"غير مكتوبة")+
+   ($("#rNotes").value.trim()?"\nوصف إضافي: "+$("#rNotes").value.trim():"");
+}
+$("#reqForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!$("#rBrand").value.trim()||!$("#rPart").value.trim()){toast("اكتب الماركة والموديل والقطعة المطلوبة أولًا");return}
+  window.open("https://wa.me/201284868100?text="+encodeURIComponent(reqText()),"_blank");
+});
+$("#copyBtn").onclick=function(){
+  var t=reqText();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast("اتنسخ نص الطلب ✓")},function(){toast("انسخ النص يدويًا من النموذج")})}
+  else toast("المتصفح لا يدعم النسخ التلقائي هنا");
+};
+
+/* bottom nav active state */
+$$(".bottomnav a").forEach(function(a){a.addEventListener("click",function(){
+  $$(".bottomnav a").forEach(function(x){x.classList.remove("active")});a.classList.add("active");
+})});
+</script>
+</body>
+</html>
